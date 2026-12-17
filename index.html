@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mantavya Singh — Portfolio</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 64px;
+    }
+    .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 5.5rem 0 4rem; }
+    .pill {
+      display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 1.25rem;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 620px; margin-top: 1.1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.7rem 1.3rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+      background: var(--accent); color: #090d16; transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface); }
+
+    /* Sections */
+    section { padding: 3.5rem 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.35rem;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Project */
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.75rem;
+      display: grid; gap: 1.25rem;
+    }
+    .project-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .project-header h3 { font-size: 1.35rem; font-weight: 700; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-size: 0.78rem; padding: 0.25rem 0.65rem; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    }
+    .project-list { padding-left: 1.2rem; color: var(--muted); font-size: 0.95rem; }
+    .project-list li { margin-bottom: 0.35rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 2.5rem 0;
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Mantavya<span>.</span></a>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero" style="border-top:none;">
+      <span class="pill">Computer Science &amp; Engineering</span>
+      <h1>Hi, I'm Mantavya Singh.</h1>
+      <p>
+        I build practical software applications with Python, SQL databases, and clean web interfaces.
+        Currently focused on programming fundamentals, database design, and full-stack development.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills &amp; Focus Areas</h2>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Programming</h3>
+          <p>Python, Object-Oriented Programming, REST APIs, Data Structures &amp; Algorithms.</p>
+        </div>
+        <div class="card">
+          <h3>Databases</h3>
+          <p>SQLite, SQL Schema Design, Constraints, CRUD Operations, Data Modeling.</p>
+        </div>
+        <div class="card">
+          <h3>Web Development</h3>
+          <p>HTML5, CSS3, Modern JavaScript, Responsive UI, Fetch API.</p>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <p>Git, GitHub, VS Code, Vercel, Command Line.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div style="display:grid; gap:1.5rem;">
+        <div class="project-card">
+          <div class="project-header">
+            <div>
+              <h3>Trading Strategy Backtester</h3>
+              <p style="color:var(--muted); margin-top:0.25rem;">
+                February 2026 &mdash; Python Quantitative Backtesting Engine
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Backtesting</span>
+              <span class="tag">Walk-Forward Validation</span>
+              <span class="tag">Data Analysis</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);">
+            A Python-based trading strategy backtesting engine for evaluating systematic strategies on historical price data with out-of-sample validation.
+          </p>
+          <ul class="project-list">
+            <li>Implemented Simple Moving Average (SMA) Crossover strategy with buy &amp; hold benchmark comparison.</li>
+            <li>Built walk-forward validation with in-sample optimization and out-of-sample train/test splits.</li>
+            <li>Added heatmap parameter optimization and performance metric visualization.</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:0.25rem;">
+            <a href="https://github.com/mantavya-codes/trading-strategy-backtester" target="_blank" rel="noopener" class="btn btn-outline">
+              View Source on GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div>
+              <h3>Student Management System</h3>
+              <p style="color:var(--muted); margin-top:0.25rem;">
+                College Project &mdash; Programming &amp; Database Concepts
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">REST API</span>
+              <span class="tag">HTML / CSS / JS</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);">
+            A full-stack academic records and attendance portal built with Python's HTTP server and SQLite,
+            featuring zero external dependencies and a responsive dark-mode dashboard.
+          </p>
+          <ul class="project-list">
+            <li>Full CRUD operations (Create, Read, Update, Delete) with SQLite persistence and schema constraints.</li>
+            <li>Live search by student name, roll number, or email, plus department-wise filtering.</li>
+            <li>Real-time analytics cards for total students, average GPA, and average attendance.</li>
+            <li>One-click CSV export for academic reporting.</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:0.25rem;">
+            <a href="https://github.com/mantavya-codes/student-management-system" target="_blank" rel="noopener" class="btn btn-outline">
+              View Source on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p style="color:var(--muted); margin-bottom:1.25rem;">
+        Open to internships, college collaborations, and software development opportunities.
+      </p>
+      <div class="hero-actions" style="margin-top:0;">
+        <a href="https://github.com/mantavya-codes" target="_blank" rel="noopener" class="btn">GitHub Profile</a>
+        <a href="mailto:mantavyasingh17@gmail.com" class="btn btn-outline">Email Me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Mantavya Singh. Built with HTML, CSS &amp; deployed on Vercel.
+    </div>
+  </footer>
+</body>
+</html>
